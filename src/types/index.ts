@@ -13,6 +13,8 @@ export interface Hotspot {
   id: string;
   label: string;
   description: string;
+  relativePosition?: [number, number, number];
+  labelOffset?: [number, number];
   position: [number, number, number];
   productId: string;
   installationNotes: string;

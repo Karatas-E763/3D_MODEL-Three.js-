@@ -1,4 +1,4 @@
-import type { HotspotData } from "@/types";
+import type { HotspotInput } from "@/utils/hotspotPositions";
 import transporteCarga from "@/data/hotspots/transporte-carga.json";
 import transportePasajeros from "@/data/hotspots/transporte-pasajeros.json";
 import vehiculosLigeros from "@/data/hotspots/vehiculos-ligeros.json";
@@ -9,18 +9,18 @@ import unidadesEspecializadas from "@/data/hotspots/unidades-especializadas.json
 import activosSinMotor from "@/data/hotspots/activos-sin-motor.json";
 import solucionesEspeciales from "@/data/hotspots/soluciones-especiales.json";
 
-const hotspotMap: Record<string, HotspotData> = {
-  "transporte-carga": transporteCarga as HotspotData,
-  "transporte-pasajeros": transportePasajeros as HotspotData,
-  "vehiculos-ligeros": vehiculosLigeros as HotspotData,
-  "maquinaria-pesada": maquinariaPesada as HotspotData,
-  "equipos-manejo": equiposManejo as HotspotData,
-  motocicletas: motocicletas as HotspotData,
-  "unidades-especializadas": unidadesEspecializadas as HotspotData,
-  "activos-sin-motor": activosSinMotor as HotspotData,
-  "soluciones-especiales": solucionesEspeciales as HotspotData,
+const hotspotMap: Record<string, { hotspots: HotspotInput[] }> = {
+  "transporte-carga": transporteCarga as { hotspots: HotspotInput[] },
+  "transporte-pasajeros": transportePasajeros as { hotspots: HotspotInput[] },
+  "vehiculos-ligeros": vehiculosLigeros as { hotspots: HotspotInput[] },
+  "maquinaria-pesada": maquinariaPesada as { hotspots: HotspotInput[] },
+  "equipos-manejo": equiposManejo as { hotspots: HotspotInput[] },
+  motocicletas: motocicletas as { hotspots: HotspotInput[] },
+  "unidades-especializadas": unidadesEspecializadas as { hotspots: HotspotInput[] },
+  "activos-sin-motor": activosSinMotor as { hotspots: HotspotInput[] },
+  "soluciones-especiales": solucionesEspeciales as { hotspots: HotspotInput[] },
 };
 
-export function getHotspots(vehicleId: string): HotspotData {
+export function getHotspots(vehicleId: string): { hotspots: HotspotInput[] } {
   return hotspotMap[vehicleId] ?? { hotspots: [] };
 }

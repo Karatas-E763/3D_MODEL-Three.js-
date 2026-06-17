@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { OrbitControls, Environment, Html } from "@react-three/drei";
+import { OrbitControls, Environment } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
 import { motion, AnimatePresence } from "framer-motion";
@@ -11,6 +11,10 @@ import Hotspots from "@/components/Hotspots/Hotspots";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import { useAppStore } from "@/store/useAppStore";
 import { useGLBLoader } from "@/hooks/useGLBLoader";
+import {
+  resolveHotspotPositions,
+  type HotspotInput,
+} from "@/utils/hotspotPositions";
 import { FaSync, FaPlus, FaMinus } from "react-icons/fa";
 
 interface VehicleModelProps {
@@ -66,8 +70,8 @@ function Scene({ vehicle, hotspots, scene, autoRotate, controlsRef }: SceneProps
       <OrbitControls
         ref={controlsRef}
         enablePan={false}
-        minDistance={2}
-        maxDistance={20}
+        minDistance={3}
+        maxDistance={28}
         autoRotate={autoRotate}
         autoRotateSpeed={1.5}
         makeDefault
@@ -78,15 +82,20 @@ function Scene({ vehicle, hotspots, scene, autoRotate, controlsRef }: SceneProps
 
 interface VehicleViewerProps {
   vehicle: Vehicle;
-  hotspots: Hotspot[];
+  hotspotInputs: HotspotInput[];
 }
 
-export default function VehicleViewer({ vehicle, hotspots }: VehicleViewerProps) {
+export default function VehicleViewer({ vehicle, hotspotInputs }: VehicleViewerProps) {
   const { progress, isLoaded, scene, error, retry } = useGLBLoader(vehicle.glbPath);
   const setLoadingProgress = useAppStore((s) => s.setLoadingProgress);
   const setIsModelLoaded = useAppStore((s) => s.setIsModelLoaded);
   const [autoRotate, setAutoRotate] = useState(false);
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
+
+  const resolvedHotspots = useMemo(
+    () => (scene ? resolveHotspotPositions(scene, hotspotInputs) : []),
+    [scene, hotspotInputs]
+  );
 
   useEffect(() => {
     setLoadingProgress(progress);
@@ -122,7 +131,7 @@ export default function VehicleViewer({ vehicle, hotspots }: VehicleViewerProps)
   }, []);
 
   return (
-    <div className="relative h-full min-h-[400px] w-full">
+    <div className="relative h-full min-h-[500px] w-full lg:min-h-[65vh]">
       <AnimatePresence>
         {!isLoaded && !error && (
           <LoadingSpinner progress={progress} />
@@ -171,7 +180,7 @@ export default function VehicleViewer({ vehicle, hotspots }: VehicleViewerProps)
         transition={{ duration: 0.8 }}
         className="h-full w-full"
       >
-        {scene && (
+        {scene && resolvedHotspots.length > 0 && (
           <Canvas
             shadows
             camera={{ fov: 45, near: 0.1, far: 1000 }}
@@ -186,7 +195,7 @@ export default function VehicleViewer({ vehicle, hotspots }: VehicleViewerProps)
           >
             <Scene
               vehicle={vehicle}
-              hotspots={hotspots}
+              hotspots={resolvedHotspots}
               scene={scene}
               autoRotate={autoRotate}
               controlsRef={controlsRef}

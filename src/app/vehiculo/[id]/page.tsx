@@ -31,7 +31,7 @@ export default function VehiclePage({ params }: PageProps) {
   const { id } = use(params);
   const vehicles = vehiclesData as Vehicle[];
   const vehicle = vehicles.find((v) => v.id === id) ?? vehicles[0];
-  const hotspots = getHotspots(vehicle.id).hotspots;
+  const hotspotInputs = getHotspots(vehicle.id).hotspots;
 
   const showInfoPanel = useAppStore((s) => s.showInfoPanel);
   const showQuotePanel = useAppStore((s) => s.showQuotePanel);
@@ -84,7 +84,7 @@ export default function VehiclePage({ params }: PageProps) {
           </div>
 
           <div className="relative flex-1 px-2 pb-4 lg:px-6">
-            <VehicleViewer vehicle={vehicle} hotspots={hotspots} />
+            <VehicleViewer vehicle={vehicle} hotspotInputs={hotspotInputs} />
           </div>
         </div>
 

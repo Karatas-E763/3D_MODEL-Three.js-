@@ -4,7 +4,8 @@
       "id": "cabina",
       "label": "Cabina operador",
       "description": "GPS resistente a vibraciones para maquinaria pesada en obra.",
-      "position": [0, 2.0, 0.5],
+      "relativePosition": [0.55, 0.75, 0.45],
+      "labelOffset": [74, -42],
       "productId": "gps-pro",
       "installationNotes": "Equipo IP67. Montaje en cabina con amortiguación de vibración."
     },
@@ -12,7 +13,8 @@
       "id": "motor",
       "label": "Motor",
       "description": "Monitoreo de horas de operación y consumo de combustible.",
-      "position": [0, 1.0, 2.0],
+      "relativePosition": [0.35, 0.40, 0.50],
+      "labelOffset": [68, 40],
       "productId": "fuel-sensor",
       "installationNotes": "Sensor en tanque de diésel. Alertas de bajo combustible."
     },
@@ -20,7 +22,8 @@
       "id": "brazo",
       "label": "Brazo hidráulico",
       "description": "Sensor de movimiento para registro de actividad de trabajo.",
-      "position": [1.5, 2.5, -1.0],
+      "relativePosition": [0.65, 0.65, 0.35],
+      "labelOffset": [-76, -30],
       "productId": "door-sensor",
       "installationNotes": "Acelerómetro en brazo. Reportes de productividad."
     },
@@ -28,17 +31,28 @@
       "id": "orugas",
       "label": "Orugas / Llantas",
       "description": "Monitoreo de desgaste y horas de operación.",
-      "position": [-1.8, 0.3, -1.5],
+      "relativePosition": [0.50, 0.12, 0.50],
+      "labelOffset": [0, 56],
       "productId": "gps-pro",
       "installationNotes": "GPS con geocercas para zona de obra."
     },
     {
-      "id": "escape",
-      "label": "Escape",
+      "id": "canopy",
+      "label": "Toldo / Estructura superior",
       "description": "Antena GPS en estructura superior para cobertura en obra.",
-      "position": [0, 3.0, 0],
+      "relativePosition": [0.50, 0.90, 0.50],
+      "labelOffset": [72, -50],
       "productId": "camera-dms",
       "installationNotes": "Antena externa con protección contra polvo y agua."
+    },
+    {
+      "id": "contrapeso",
+      "label": "Contrapeso trasero",
+      "description": "Ubicación alternativa para GPS con señal satelital despejada.",
+      "relativePosition": [0.82, 0.38, 0.50],
+      "labelOffset": [-74, 34],
+      "productId": "gps-pro",
+      "installationNotes": "Montaje en contrapeso. Protección contra impactos."
     }
   ]
 }

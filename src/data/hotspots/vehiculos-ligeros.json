@@ -1,34 +1,38 @@
 {
   "hotspots": [
     {
-      "id": "cabina",
-      "label": "Cabina",
+      "id": "parabrisas",
+      "label": "Parabrisas",
       "description": "GPS compacto y cámara DMS para vehículos ligeros y flotillas corporativas.",
-      "position": [0, 1.2, 0.8],
+      "relativePosition": [0.12, 0.68, 0.48],
+      "labelOffset": [76, -38],
       "productId": "gps-pro",
       "installationNotes": "Instalación bajo tablero. Compatible con 12V estándar."
     },
     {
-      "id": "motor",
-      "label": "Motor",
+      "id": "capo",
+      "label": "Cofre / Motor",
       "description": "Conexión al sistema OBD-II para datos del motor en tiempo real.",
-      "position": [0, 0.6, 1.5],
+      "relativePosition": [0.10, 0.42, 0.52],
+      "labelOffset": [70, 44],
       "productId": "fuel-sensor",
       "installationNotes": "Lector OBD-II plug-and-play. Sin modificación del vehículo."
     },
     {
       "id": "puerta",
-      "label": "Puerta",
+      "label": "Puerta del conductor",
       "description": "Sensor de apertura para alertas de seguridad.",
-      "position": [-0.9, 0.9, 0.2],
+      "relativePosition": [0.35, 0.52, 0.28],
+      "labelOffset": [-80, -26],
       "productId": "door-sensor",
       "installationNotes": "Sensor magnético en puerta del conductor."
     },
     {
       "id": "parachoques",
-      "label": "Parachoques",
+      "label": "Parachoques delantero",
       "description": "Cámara frontal para registro de incidentes.",
-      "position": [0, 0.5, 2.0],
+      "relativePosition": [0.06, 0.24, 0.50],
+      "labelOffset": [64, 46],
       "productId": "camera-dms",
       "installationNotes": "Dashcam con grabación en bucle y detección de impacto."
     },
@@ -36,9 +40,19 @@
       "id": "tanque",
       "label": "Tanque de combustible",
       "description": "Sensor de nivel para control de consumo.",
-      "position": [-0.8, 0.4, -0.3],
+      "relativePosition": [0.38, 0.30, 0.65],
+      "labelOffset": [82, 36],
       "productId": "fuel-sensor",
       "installationNotes": "Sensor ultrasónico no invasivo en tanque."
+    },
+    {
+      "id": "techo",
+      "label": "Techo",
+      "description": "Antena GPS de alta ganancia para cobertura en zonas urbanas.",
+      "relativePosition": [0.30, 0.85, 0.50],
+      "labelOffset": [0, -52],
+      "productId": "gps-pro",
+      "installationNotes": "Antena adhesiva o magnética en techo."
     }
   ]
 }

@@ -5,6 +5,9 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const glbCache = new Map<string, Promise<THREE.Group>>();
+const CACHE_VERSION = "fit-10";
+
+const MODEL_FIT_SIZE = 10; // 2.5× previous size (was 4)
 
 function fitSceneToView(scene: THREE.Group): THREE.Group {
   const clone = scene.clone(true);
@@ -14,7 +17,7 @@ function fitSceneToView(scene: THREE.Group): THREE.Group {
   clone.position.sub(center);
   const maxDim = Math.max(size.x, size.y, size.z);
   if (maxDim > 0) {
-    const scale = 4 / maxDim;
+    const scale = MODEL_FIT_SIZE / maxDim;
     clone.scale.multiplyScalar(scale);
   }
   clone.traverse((child) => {
@@ -39,7 +42,7 @@ export function loadGLBScene(
   url: string,
   onProgress?: (percent: number) => void
 ): Promise<THREE.Group> {
-  const cached = glbCache.get(url);
+  const cached = glbCache.get(`${CACHE_VERSION}:${url}`);
   if (cached) return cached;
 
   const promise = new Promise<THREE.Group>((resolve, reject) => {
@@ -79,8 +82,8 @@ export function loadGLBScene(
     xhr.send();
   });
 
-  glbCache.set(url, promise);
-  promise.catch(() => glbCache.delete(url));
+  glbCache.set(`${CACHE_VERSION}:${url}`, promise);
+  promise.catch(() => glbCache.delete(`${CACHE_VERSION}:${url}`));
   return promise;
 }
 
