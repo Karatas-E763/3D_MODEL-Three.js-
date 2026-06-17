@@ -1,13 +1,74 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import { Billboard, Html } from "@react-three/drei";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef, useState, useCallback } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
+import { Html, Line } from "@react-three/drei";
+import * as THREE from "three";
+import { motion } from "framer-motion";
 import type { Hotspot } from "@/types";
 import { useAppStore } from "@/store/useAppStore";
 import { useProducts } from "@/hooks/useProducts";
 
-const DOT_SIZE = 22;
+/** 3D sphere pinned to model surface; scales to keep constant screen size. */
+function HotspotDot({
+  isActive,
+  hovered,
+  onPointerOver,
+  onPointerOut,
+  onClick,
+}: {
+  isActive: boolean;
+  hovered: boolean;
+  onPointerOver: () => void;
+  onPointerOut: () => void;
+  onClick: () => void;
+}) {
+  const meshRef = useRef<THREE.Mesh>(null);
+  const ringRef = useRef<THREE.Mesh>(null);
+  const { camera } = useThree();
+
+  useFrame(() => {
+    const mesh = meshRef.current;
+    const ring = ringRef.current;
+    if (!mesh) return;
+
+    const worldPos = new THREE.Vector3();
+    mesh.getWorldPosition(worldPos);
+    const dist = camera.position.distanceTo(worldPos);
+    const s = dist * 0.011;
+
+    mesh.scale.setScalar(s);
+    if (ring) ring.scale.setScalar(s);
+  });
+
+  const color = isActive ? "#1565c0" : hovered ? "#2196f3" : "#1e88e5";
+
+  return (
+    <group
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        onPointerOver();
+      }}
+      onPointerOut={(e) => {
+        e.stopPropagation();
+        onPointerOut();
+      }}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
+    >
+      <mesh ref={meshRef}>
+        <sphereGeometry args={[1, 20, 20]} />
+        <meshBasicMaterial color={color} toneMapped={false} />
+      </mesh>
+      <mesh ref={ringRef}>
+        <ringGeometry args={[1.18, 1.42, 32]} />
+        <meshBasicMaterial color="white" side={THREE.DoubleSide} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
 
 interface HotspotMarkerProps {
   hotspot: Hotspot & { labelOffset?: [number, number] };
@@ -20,101 +81,53 @@ function HotspotMarker({ hotspot, isActive, onSelect }: HotspotMarkerProps) {
   const showLabel = hovered || isActive;
   const [ox, oy] = hotspot.labelOffset ?? [72, -48];
 
-  const lineW = Math.max(Math.abs(ox) + DOT_SIZE, DOT_SIZE);
-  const lineH = Math.max(Math.abs(oy) + DOT_SIZE, DOT_SIZE);
-  const lineX2 = ox + DOT_SIZE / 2;
-  const lineY2 = oy + DOT_SIZE / 2;
+  // Convert screen-pixel label offset to a small 3D offset for the leader line end
+  const label3D: [number, number, number] = [ox * 0.004, -oy * 0.004, 0];
 
   return (
     <group position={hotspot.position}>
-      <Billboard follow lockX={false} lockY={false} lockZ={false}>
+      <HotspotDot
+        isActive={isActive}
+        hovered={hovered}
+        onPointerOver={() => {
+          setHovered(true);
+          document.body.style.cursor = "pointer";
+        }}
+        onPointerOut={() => {
+          setHovered(false);
+          document.body.style.cursor = "auto";
+        }}
+        onClick={() => onSelect(hotspot)}
+      />
+
+      {showLabel && (
+        <Line
+          points={[[0, 0, 0], label3D]}
+          color="white"
+          lineWidth={2}
+          transparent
+          opacity={0.95}
+        />
+      )}
+
+      {showLabel && (
         <Html
+          position={label3D}
           center
-          distanceFactor={14}
-          zIndexRange={[showLabel ? 200 : 50, 0]}
+          distanceFactor={12}
+          zIndexRange={[200, 0]}
           style={{ pointerEvents: "none" }}
         >
-          <div
-            className="relative"
-            style={{ width: lineW, height: lineH, pointerEvents: "auto" }}
-            onMouseEnter={() => {
-              setHovered(true);
-              document.body.style.cursor = "pointer";
-            }}
-            onMouseLeave={() => {
-              setHovered(false);
-              document.body.style.cursor = "auto";
-            }}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            className="whitespace-nowrap rounded-lg bg-[#1a3a5c] px-3 py-1.5 text-[11px] font-semibold text-white shadow-lg"
           >
-            <AnimatePresence>
-              {showLabel && (
-                <motion.svg
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="pointer-events-none absolute left-0 top-0 overflow-visible"
-                  width={lineW}
-                  height={lineH}
-                >
-                  <line
-                    x1={DOT_SIZE / 2}
-                    y1={DOT_SIZE / 2}
-                    x2={lineX2}
-                    y2={lineY2}
-                    stroke="white"
-                    strokeWidth={2.5}
-                    strokeLinecap="round"
-                  />
-                  <line
-                    x1={DOT_SIZE / 2}
-                    y1={DOT_SIZE / 2}
-                    x2={lineX2}
-                    y2={lineY2}
-                    stroke="#1e88e5"
-                    strokeWidth={1.5}
-                    strokeLinecap="round"
-                  />
-                </motion.svg>
-              )}
-            </AnimatePresence>
-
-            <motion.button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onSelect(hotspot);
-              }}
-              className="absolute left-0 top-0 rounded-full border-[3px] border-white shadow-[0_2px_8px_rgba(0,0,0,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e88e5] focus-visible:ring-offset-2"
-              style={{ width: DOT_SIZE, height: DOT_SIZE }}
-              animate={{
-                scale: isActive ? 1.2 : hovered ? 1.1 : 1,
-                backgroundColor: isActive ? "#1565c0" : hovered ? "#2196f3" : "#1e88e5",
-              }}
-              transition={{ type: "spring", stiffness: 400, damping: 25 }}
-              aria-label={hotspot.label}
-              aria-pressed={isActive}
-            />
-
-            <AnimatePresence>
-              {showLabel && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  className="absolute z-10 whitespace-nowrap rounded-lg bg-[#1a3a5c] px-3 py-1.5 text-[11px] font-semibold text-white shadow-lg"
-                  style={{
-                    left: lineX2,
-                    top: lineY2,
-                    transform: "translate(-50%, -50%)",
-                  }}
-                >
-                  {hotspot.label}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+            {hotspot.label}
+          </motion.div>
         </Html>
-      </Billboard>
+      )}
     </group>
   );
 }
@@ -141,7 +154,7 @@ export default function Hotspots({ hotspots }: HotspotsProps) {
   );
 
   return (
-    <>
+    <group name="vehicle-hotspots">
       {hotspots.map((hotspot) => (
         <HotspotMarker
           key={hotspot.id}
@@ -150,6 +163,6 @@ export default function Hotspots({ hotspots }: HotspotsProps) {
           onSelect={handleSelect}
         />
       ))}
-    </>
+    </group>
   );
 }

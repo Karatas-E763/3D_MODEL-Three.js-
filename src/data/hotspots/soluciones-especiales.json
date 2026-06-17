@@ -1,49 +1,58 @@
 {
   "hotspots": [
     {
-      "id": "dispositivo",
-      "label": "Dispositivo portátil",
-      "description": "GPS personal para rastreo de personas, mascotas y mercancía de alto valor.",
-      "relativePosition": [0.50, 0.55, 0.50],
-      "labelOffset": [74, -36],
+      "id": "pecho",
+      "label": "Pecho",
+      "description": "GPS personal portátil en chaleco o pechera. Ideal para personal de campo, seguridad y trabajadores en altura.",
+      "relativePosition": [0.50, 0.62, 0.55],
+      "labelOffset": [76, -38],
       "productId": "gps-pro",
-      "installationNotes": "Dispositivo compacto con batería de 7 días. Carga USB-C."
+      "installationNotes": "Dispositivo compacto con clip en chaleco. Batería de 7 días. Carga USB-C."
     },
     {
-      "id": "sos",
-      "label": "Botón SOS",
-      "description": "Botón de pánico para emergencias personales.",
-      "relativePosition": [0.50, 0.65, 0.45],
-      "labelOffset": [-76, -32],
+      "id": "muneca",
+      "label": "Muñeca",
+      "description": "Botón de pánico SOS en pulsera o reloj para emergencias personales con activación inmediata.",
+      "relativePosition": [0.68, 0.48, 0.52],
+      "labelOffset": [-78, -28],
       "productId": "panic-button",
-      "installationNotes": "Activación con un toque. Notificación a contactos de emergencia."
+      "installationNotes": "Pulsera SOS resistente al agua IP67. Notificación a contactos de emergencia."
     },
     {
-      "id": "collar",
-      "label": "Collar / Arnés",
-      "description": "Soporte para mascotas con GPS integrado.",
-      "relativePosition": [0.50, 0.75, 0.50],
-      "labelOffset": [0, -52],
+      "id": "cintura",
+      "label": "Cintura",
+      "description": "Cinturón con GPS integrado para rastreo discreto de personal en zonas de riesgo.",
+      "relativePosition": [0.50, 0.44, 0.58],
+      "labelOffset": [72, 40],
       "productId": "gps-pro",
-      "installationNotes": "Collar ergonómico resistente al agua IP67."
+      "installationNotes": "Cinturón ergonómico con GPS oculto. Ideal para guardias y personal de seguridad."
     },
     {
-      "id": "maleta",
-      "label": "Maleta / Contenedor",
-      "description": "Rastreo de mercancía de alto valor en tránsito.",
-      "relativePosition": [0.50, 0.35, 0.55],
-      "labelOffset": [70, 44],
+      "id": "tobillo",
+      "label": "Tobillo",
+      "description": "Tobillera GPS para monitoreo de personas en movilidad reducida o programas de reintegración.",
+      "relativePosition": [0.54, 0.14, 0.52],
+      "labelOffset": [68, 48],
+      "productId": "gps-pro",
+      "installationNotes": "Tobillera ajustable con GPS y geocercas. Alertas de salida de zona."
+    },
+    {
+      "id": "mochila",
+      "label": "Mochila",
+      "description": "Rastreo de mercancía de alto valor o equipo portátil en mochila o bolsa de transporte.",
+      "relativePosition": [0.48, 0.72, 0.38],
+      "labelOffset": [-74, -34],
       "productId": "door-sensor",
-      "installationNotes": "Sensor de apertura en contenedor. Alerta al manipular."
+      "installationNotes": "Sensor de apertura en compartimento. Alerta al manipular contenido."
     },
     {
-      "id": "antena",
-      "label": "Antena GPS",
-      "description": "Antena de alta sensibilidad para rastreo en interiores y exteriores.",
-      "relativePosition": [0.50, 0.82, 0.48],
-      "labelOffset": [68, -46],
-      "productId": "gps-pro",
-      "installationNotes": "Antena integrada con GNSS multi-constelación."
+      "id": "hombro",
+      "label": "Hombro",
+      "description": "Arnés con GPS para personal en exteriores, ciclistas y trabajadores forestales.",
+      "relativePosition": [0.38, 0.78, 0.48],
+      "labelOffset": [70, -46],
+      "productId": "panic-button",
+      "installationNotes": "Arnés reflectante con botón SOS integrado. Visibilidad y seguridad."
     }
   ]
 }

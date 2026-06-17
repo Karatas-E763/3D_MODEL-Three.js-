@@ -12,7 +12,7 @@ export interface HotspotInput {
   labelOffset?: [number, number];
 }
 
-const SURFACE_OFFSET = 0.06;
+const SURFACE_OFFSET = 0.04;
 
 /** Map normalized bbox coords (0–1) to world position on the fitted model surface. */
 export function relativeToWorld(

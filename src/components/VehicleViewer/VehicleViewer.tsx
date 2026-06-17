@@ -26,8 +26,10 @@ interface VehicleModelProps {
 function VehicleModel({ scene, rotation, hotspots }: VehicleModelProps) {
   return (
     <group rotation={rotation}>
-      <primitive object={scene} />
-      <Hotspots hotspots={hotspots} />
+      <group>
+        <primitive object={scene} />
+        <Hotspots hotspots={hotspots} />
+      </group>
     </group>
   );
 }
