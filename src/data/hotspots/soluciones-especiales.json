@@ -1,0 +1,36 @@
+{
+  "hotspots": [
+    {
+      "id": "dispositivo",
+      "label": "Dispositivo portátil",
+      "description": "GPS personal para rastreo de personas, mascotas y mercancía de alto valor.",
+      "position": [0, 1.0, 0],
+      "productId": "gps-pro",
+      "installationNotes": "Dispositivo compacto con batería de 7 días. Carga USB-C."
+    },
+    {
+      "id": "sos",
+      "label": "Botón SOS",
+      "description": "Botón de pánico para emergencias personales.",
+      "position": [0.3, 1.2, 0.1],
+      "productId": "panic-button",
+      "installationNotes": "Activación con un toque. Notificación a contactos de emergencia."
+    },
+    {
+      "id": "collar",
+      "label": "Collar / Arnés",
+      "description": "Soporte para mascotas con GPS integrado.",
+      "position": [-0.2, 0.8, 0],
+      "productId": "gps-pro",
+      "installationNotes": "Collar ergonómico resistente al agua IP67."
+    },
+    {
+      "id": "maleta",
+      "label": "Maleta / Contenedor",
+      "description": "Rastreo de mercancía de alto valor en tránsito.",
+      "position": [0, 0.5, -0.3],
+      "productId": "door-sensor",
+      "installationNotes": "Sensor de apertura en contenedor. Alerta al manipular."
+    }
+  ]
+}

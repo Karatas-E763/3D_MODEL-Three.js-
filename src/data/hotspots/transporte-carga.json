@@ -1,0 +1,60 @@
+{
+  "hotspots": [
+    {
+      "id": "cabina",
+      "label": "Cabina",
+      "description": "Ubicación ideal para GPS principal, cámara DMS y botón de pánico. Acceso a alimentación eléctrica y visibilidad del conductor.",
+      "position": [0, 2.8, 1.2],
+      "productId": "gps-pro",
+      "installationNotes": "Instalar bajo tablero o en consola central. Conectar a línea de ignición 12V/24V."
+    },
+    {
+      "id": "motor",
+      "label": "Cofre / Motor",
+      "description": "Punto estratégico para sensor de combustible y monitoreo de temperatura del motor.",
+      "position": [0, 1.5, 3.5],
+      "productId": "fuel-sensor",
+      "installationNotes": "Instalar sensor en tanque de combustible. Cableado protegido hacia cabina."
+    },
+    {
+      "id": "puerta",
+      "label": "Puerta",
+      "description": "Sensor de apertura de puerta para control de acceso y seguridad del conductor.",
+      "position": [-1.8, 1.8, 0.5],
+      "productId": "door-sensor",
+      "installationNotes": "Montar sensor magnético en marco de puerta. Sin perforación del chasis."
+    },
+    {
+      "id": "tanque",
+      "label": "Tanque de combustible",
+      "description": "Instalación de sensor ultrasónico para monitoreo preciso de nivel de combustible.",
+      "position": [-1.5, 0.8, -0.5],
+      "productId": "fuel-sensor",
+      "installationNotes": "Sensor adherido al exterior del tanque. Calibración remota desde plataforma."
+    },
+    {
+      "id": "quinta-rueda",
+      "label": "Quinta rueda",
+      "description": "Sensor de desacople para detectar separación no autorizada del remolque.",
+      "position": [0, 1.2, -2.5],
+      "productId": "door-sensor",
+      "installationNotes": "Instalar en zona de acoplamiento. Alerta inmediata al desenganche."
+    },
+    {
+      "id": "llantas",
+      "label": "Llantas",
+      "description": "Monitoreo de presión y temperatura de neumáticos para prevención de fallas.",
+      "position": [-1.8, 0.5, -1.8],
+      "productId": "gps-pro",
+      "installationNotes": "Sensores TPMS en válvulas. Integración con plataforma de flotas."
+    },
+    {
+      "id": "parachoques",
+      "label": "Parachoques",
+      "description": "Cámara frontal y sensores de proximidad para asistencia al conductor.",
+      "position": [0, 0.8, 4.2],
+      "productId": "camera-dms",
+      "installationNotes": "Cámara con visión amplia. Protección IP67 contra agua y polvo."
+    }
+  ]
+}

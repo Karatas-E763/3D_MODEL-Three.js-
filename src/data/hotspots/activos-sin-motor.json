@@ -1,0 +1,36 @@
+{
+  "hotspots": [
+    {
+      "id": "chasis",
+      "label": "Chasis",
+      "description": "GPS autónomo con batería para remolques sin alimentación propia.",
+      "position": [0, 0.5, 0],
+      "productId": "gps-pro",
+      "installationNotes": "GPS con batería de 30 días. Instalación magnética o atornillada."
+    },
+    {
+      "id": "puerta",
+      "label": "Puerta / Compuerta",
+      "description": "Sensor de apertura para protección de carga en tránsito.",
+      "position": [-1.2, 1.5, 0],
+      "productId": "door-sensor",
+      "installationNotes": "Sensor en cada puerta de carga. Alerta inmediata."
+    },
+    {
+      "id": "enganche",
+      "label": "Enganche",
+      "description": "Sensor de desacople para detectar separación del tracto.",
+      "position": [0, 0.8, 2.0],
+      "productId": "door-sensor",
+      "installationNotes": "Instalar en zona de enganche. Notificación al desacoplar."
+    },
+    {
+      "id": "llantas",
+      "label": "Llantas",
+      "description": "Monitoreo de presión para prevención de reventones.",
+      "position": [-1.5, 0.3, -1.5],
+      "productId": "gps-pro",
+      "installationNotes": "Sensores TPMS en eje del remolque."
+    }
+  ]
+}

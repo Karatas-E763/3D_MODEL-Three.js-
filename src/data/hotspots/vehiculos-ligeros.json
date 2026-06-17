@@ -1,0 +1,44 @@
+{
+  "hotspots": [
+    {
+      "id": "cabina",
+      "label": "Cabina",
+      "description": "GPS compacto y cámara DMS para vehículos ligeros y flotillas corporativas.",
+      "position": [0, 1.2, 0.8],
+      "productId": "gps-pro",
+      "installationNotes": "Instalación bajo tablero. Compatible con 12V estándar."
+    },
+    {
+      "id": "motor",
+      "label": "Motor",
+      "description": "Conexión al sistema OBD-II para datos del motor en tiempo real.",
+      "position": [0, 0.6, 1.5],
+      "productId": "fuel-sensor",
+      "installationNotes": "Lector OBD-II plug-and-play. Sin modificación del vehículo."
+    },
+    {
+      "id": "puerta",
+      "label": "Puerta",
+      "description": "Sensor de apertura para alertas de seguridad.",
+      "position": [-0.9, 0.9, 0.2],
+      "productId": "door-sensor",
+      "installationNotes": "Sensor magnético en puerta del conductor."
+    },
+    {
+      "id": "parachoques",
+      "label": "Parachoques",
+      "description": "Cámara frontal para registro de incidentes.",
+      "position": [0, 0.5, 2.0],
+      "productId": "camera-dms",
+      "installationNotes": "Dashcam con grabación en bucle y detección de impacto."
+    },
+    {
+      "id": "tanque",
+      "label": "Tanque de combustible",
+      "description": "Sensor de nivel para control de consumo.",
+      "position": [-0.8, 0.4, -0.3],
+      "productId": "fuel-sensor",
+      "installationNotes": "Sensor ultrasónico no invasivo en tanque."
+    }
+  ]
+}

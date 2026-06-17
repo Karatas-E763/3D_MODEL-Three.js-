@@ -1,0 +1,44 @@
+{
+  "hotspots": [
+    {
+      "id": "cabina",
+      "label": "Cabina operador",
+      "description": "GPS resistente a vibraciones para maquinaria pesada en obra.",
+      "position": [0, 2.0, 0.5],
+      "productId": "gps-pro",
+      "installationNotes": "Equipo IP67. Montaje en cabina con amortiguación de vibración."
+    },
+    {
+      "id": "motor",
+      "label": "Motor",
+      "description": "Monitoreo de horas de operación y consumo de combustible.",
+      "position": [0, 1.0, 2.0],
+      "productId": "fuel-sensor",
+      "installationNotes": "Sensor en tanque de diésel. Alertas de bajo combustible."
+    },
+    {
+      "id": "brazo",
+      "label": "Brazo hidráulico",
+      "description": "Sensor de movimiento para registro de actividad de trabajo.",
+      "position": [1.5, 2.5, -1.0],
+      "productId": "door-sensor",
+      "installationNotes": "Acelerómetro en brazo. Reportes de productividad."
+    },
+    {
+      "id": "orugas",
+      "label": "Orugas / Llantas",
+      "description": "Monitoreo de desgaste y horas de operación.",
+      "position": [-1.8, 0.3, -1.5],
+      "productId": "gps-pro",
+      "installationNotes": "GPS con geocercas para zona de obra."
+    },
+    {
+      "id": "escape",
+      "label": "Escape",
+      "description": "Antena GPS en estructura superior para cobertura en obra.",
+      "position": [0, 3.0, 0],
+      "productId": "camera-dms",
+      "installationNotes": "Antena externa con protección contra polvo y agua."
+    }
+  ]
+}

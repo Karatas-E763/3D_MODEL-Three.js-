@@ -1,0 +1,36 @@
+{
+  "hotspots": [
+    {
+      "id": "manillar",
+      "label": "Manillar",
+      "description": "GPS compacto y botón de pánico integrado para motocicletas.",
+      "position": [0, 1.2, 0.2],
+      "productId": "gps-pro",
+      "installationNotes": "Dispositivo compacto bajo asiento. Alimentación de batería 12V."
+    },
+    {
+      "id": "motor",
+      "label": "Motor",
+      "description": "Conexión al sistema eléctrico de la motocicleta.",
+      "position": [0, 0.6, 0.5],
+      "productId": "fuel-sensor",
+      "installationNotes": "Cableado protegido contra vibración y humedad."
+    },
+    {
+      "id": "caja",
+      "label": "Caja de reparto",
+      "description": "Sensor de apertura para cajas de entrega y maletero.",
+      "position": [0, 0.8, -0.8],
+      "productId": "door-sensor",
+      "installationNotes": "Sensor en compartimento de carga. Alerta al abrir."
+    },
+    {
+      "id": "escape",
+      "label": "Escape",
+      "description": "Antena GPS discreta en parte trasera.",
+      "position": [0, 0.5, -1.2],
+      "productId": "panic-button",
+      "installationNotes": "Botón de pánico accesible para el conductor."
+    }
+  ]
+}

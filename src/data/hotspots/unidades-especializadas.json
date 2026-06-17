@@ -1,0 +1,44 @@
+{
+  "hotspots": [
+    {
+      "id": "cabina",
+      "label": "Cabina",
+      "description": "GPS y comunicación de emergencia para unidades especializadas.",
+      "position": [0, 2.0, 1.0],
+      "productId": "gps-pro",
+      "installationNotes": "Equipo certificado para servicios de emergencia."
+    },
+    {
+      "id": "puerta",
+      "label": "Puerta lateral",
+      "description": "Sensor de apertura para acceso de personal y pacientes.",
+      "position": [-1.5, 1.2, 0],
+      "productId": "door-sensor",
+      "installationNotes": "Sensor en puertas de acceso. Registro con timestamp GPS."
+    },
+    {
+      "id": "motor",
+      "label": "Motor",
+      "description": "Monitoreo continuo para disponibilidad de la unidad.",
+      "position": [0, 1.0, 2.5],
+      "productId": "fuel-sensor",
+      "installationNotes": "Alertas de encendido para despacho de emergencias."
+    },
+    {
+      "id": "techo",
+      "label": "Equipo de techo",
+      "description": "Antena GPS y comunicación en barra de luces.",
+      "position": [0, 2.8, 0.5],
+      "productId": "panic-button",
+      "installationNotes": "Botón de pánico para personal en servicio."
+    },
+    {
+      "id": "parachoques",
+      "label": "Parachoques",
+      "description": "Cámara frontal para registro de trayectos de emergencia.",
+      "position": [0, 0.7, 3.5],
+      "productId": "camera-dms",
+      "installationNotes": "Dashcam con grabación automática al encender."
+    }
+  ]
+}

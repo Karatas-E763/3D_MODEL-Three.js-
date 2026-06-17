@@ -1,0 +1,36 @@
+{
+  "hotspots": [
+    {
+      "id": "cabina",
+      "label": "Cabina",
+      "description": "GPS para montacargas y equipos de almacén con geocercas indoor.",
+      "position": [0, 1.8, 0.3],
+      "productId": "gps-pro",
+      "installationNotes": "Instalación en cabina del operador. Batería de respaldo incluida."
+    },
+    {
+      "id": "horquillas",
+      "label": "Horquillas",
+      "description": "Sensor de impacto y detección de carga en horquillas.",
+      "position": [0, 0.3, 1.5],
+      "productId": "door-sensor",
+      "installationNotes": "Sensor de peso en horquillas. Alertas de sobrecarga."
+    },
+    {
+      "id": "motor",
+      "label": "Motor",
+      "description": "Monitoreo de horas de operación y mantenimiento preventivo.",
+      "position": [0, 0.8, -0.5],
+      "productId": "fuel-sensor",
+      "installationNotes": "Sensor de combustible para montacargas a gas o diésel."
+    },
+    {
+      "id": "contrapeso",
+      "label": "Contrapeso",
+      "description": "Ubicación alternativa para GPS con antena externa.",
+      "position": [0, 1.0, -1.2],
+      "productId": "gps-pro",
+      "installationNotes": "Montaje en contrapeso trasero. Protección contra impactos."
+    }
+  ]
+}
