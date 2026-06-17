@@ -90,7 +90,7 @@ export default function VideoPlayer({
           }
           onEnded={() => setPlaying(false)}
           playsInline
-          preload="metadata"
+          preload="none"
           aria-label={title}
         />
         {!playing && (

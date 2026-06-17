@@ -35,7 +35,7 @@ function HotspotDot({
     const worldPos = new THREE.Vector3();
     mesh.getWorldPosition(worldPos);
     const dist = camera.position.distanceTo(worldPos);
-    const s = dist * 0.011;
+    const s = dist * 0.008;
 
     mesh.scale.setScalar(s);
     if (ring) ring.scale.setScalar(s);
@@ -140,17 +140,19 @@ export default function Hotspots({ hotspots }: HotspotsProps) {
   const selectedHotspot = useAppStore((s) => s.selectedHotspot);
   const setSelectedHotspot = useAppStore((s) => s.setSelectedHotspot);
   const setSelectedProduct = useAppStore((s) => s.setSelectedProduct);
-  const setShowInfoPanel = useAppStore((s) => s.setShowInfoPanel);
+  const openPanelsWithCatalog = useAppStore((s) => s.openPanelsWithCatalog);
+  const panelsOpen = useAppStore((s) => s.panelsOpen);
   const { getProduct } = useProducts();
 
   const handleSelect = useCallback(
     (hotspot: Hotspot) => {
+      if (panelsOpen) return;
       setSelectedHotspot(hotspot);
       const product = getProduct(hotspot.productId);
       if (product) setSelectedProduct(product);
-      setShowInfoPanel(true);
+      openPanelsWithCatalog();
     },
-    [setSelectedHotspot, setSelectedProduct, setShowInfoPanel, getProduct]
+    [panelsOpen, setSelectedHotspot, setSelectedProduct, openPanelsWithCatalog, getProduct]
   );
 
   return (

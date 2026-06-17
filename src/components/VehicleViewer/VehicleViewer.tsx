@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
+import React, { useEffect, useRef, useState, useCallback, useLayoutEffect } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls, Environment } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
@@ -17,13 +17,24 @@ import {
 } from "@/utils/hotspotPositions";
 import { FaSync, FaPlus, FaMinus } from "react-icons/fa";
 
-interface VehicleModelProps {
+function VehicleModel({
+  scene,
+  rotation,
+  hotspotInputs,
+}: {
   scene: THREE.Group;
   rotation: [number, number, number];
-  hotspots: Hotspot[];
-}
+  hotspotInputs: HotspotInput[];
+}) {
+  const [hotspots, setHotspots] = useState<Hotspot[]>([]);
 
-function VehicleModel({ scene, rotation, hotspots }: VehicleModelProps) {
+  useLayoutEffect(() => {
+    scene.updateMatrixWorld(true);
+    setHotspots(resolveHotspotPositions(scene, hotspotInputs));
+  }, [scene, hotspotInputs]);
+
+  if (hotspots.length === 0) return <primitive object={scene} />;
+
   return (
     <group rotation={rotation}>
       <group>
@@ -49,13 +60,21 @@ function CameraController({
 
 interface SceneProps {
   vehicle: Vehicle;
-  hotspots: Hotspot[];
+  hotspotInputs: HotspotInput[];
   scene: THREE.Group;
   autoRotate: boolean;
+  interactive: boolean;
   controlsRef: React.RefObject<OrbitControlsImpl | null>;
 }
 
-function Scene({ vehicle, hotspots, scene, autoRotate, controlsRef }: SceneProps) {
+function Scene({
+  vehicle,
+  hotspotInputs,
+  scene,
+  autoRotate,
+  interactive,
+  controlsRef,
+}: SceneProps) {
   return (
     <>
       <CameraController position={vehicle.cameraPosition} />
@@ -67,14 +86,15 @@ function Scene({ vehicle, hotspots, scene, autoRotate, controlsRef }: SceneProps
       <VehicleModel
         scene={scene}
         rotation={vehicle.modelRotation}
-        hotspots={hotspots}
+        hotspotInputs={hotspotInputs}
       />
       <OrbitControls
         ref={controlsRef}
+        enabled={interactive}
         enablePan={false}
         minDistance={3}
         maxDistance={28}
-        autoRotate={autoRotate}
+        autoRotate={interactive && autoRotate}
         autoRotateSpeed={1.5}
         makeDefault
       />
@@ -85,19 +105,19 @@ function Scene({ vehicle, hotspots, scene, autoRotate, controlsRef }: SceneProps
 interface VehicleViewerProps {
   vehicle: Vehicle;
   hotspotInputs: HotspotInput[];
+  interactive?: boolean;
 }
 
-export default function VehicleViewer({ vehicle, hotspotInputs }: VehicleViewerProps) {
+export default function VehicleViewer({
+  vehicle,
+  hotspotInputs,
+  interactive = true,
+}: VehicleViewerProps) {
   const { progress, isLoaded, scene, error, retry } = useGLBLoader(vehicle.glbPath);
   const setLoadingProgress = useAppStore((s) => s.setLoadingProgress);
   const setIsModelLoaded = useAppStore((s) => s.setIsModelLoaded);
   const [autoRotate, setAutoRotate] = useState(false);
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
-
-  const resolvedHotspots = useMemo(
-    () => (scene ? resolveHotspotPositions(scene, hotspotInputs) : []),
-    [scene, hotspotInputs]
-  );
 
   useEffect(() => {
     setLoadingProgress(progress);
@@ -133,7 +153,7 @@ export default function VehicleViewer({ vehicle, hotspotInputs }: VehicleViewerP
   }, []);
 
   return (
-    <div className="relative h-full min-h-[500px] w-full lg:min-h-[65vh]">
+    <div className="relative h-full min-h-[calc(100vh-12rem)] w-full lg:min-h-[calc(100vh-10rem)]">
       <AnimatePresence>
         {!isLoaded && !error && (
           <LoadingSpinner progress={progress} />
@@ -154,7 +174,11 @@ export default function VehicleViewer({ vehicle, hotspotInputs }: VehicleViewerP
         </div>
       )}
 
-      <div className="absolute left-2 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-2 sm:left-4">
+      <div
+        className={`absolute left-2 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-2 transition-opacity sm:left-4 ${
+          interactive ? "opacity-100" : "pointer-events-none opacity-30"
+        }`}
+      >
         {[
           { icon: FaSync, label: "Rotar 360°", action: () => setAutoRotate((v) => !v) },
           { icon: FaPlus, label: "Acercar", action: zoomIn },
@@ -166,6 +190,7 @@ export default function VehicleViewer({ vehicle, hotspotInputs }: VehicleViewerP
               key={ctrl.label}
               type="button"
               onClick={ctrl.action}
+              disabled={!interactive}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white shadow-md hover:bg-blue-50 sm:h-12 sm:w-12"
               aria-label={ctrl.label}
               title={ctrl.label}
@@ -180,11 +205,12 @@ export default function VehicleViewer({ vehicle, hotspotInputs }: VehicleViewerP
         initial={{ opacity: 0 }}
         animate={{ opacity: isLoaded && scene ? 1 : 0 }}
         transition={{ duration: 0.8 }}
-        className="h-full w-full"
+        className={`absolute inset-0 ${interactive ? "" : "pointer-events-none"}`}
       >
-        {scene && resolvedHotspots.length > 0 && (
+        {scene && (
           <Canvas
             shadows
+            className="!h-full !w-full"
             camera={{ fov: 45, near: 0.1, far: 1000 }}
             gl={{
               antialias: true,
@@ -193,13 +219,18 @@ export default function VehicleViewer({ vehicle, hotspotInputs }: VehicleViewerP
               toneMapping: THREE.ACESFilmicToneMapping,
               toneMappingExposure: 1.2,
             }}
-            style={{ background: "linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%)" }}
+            style={{
+              background: "linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%)",
+              width: "100%",
+              height: "100%",
+            }}
           >
             <Scene
               vehicle={vehicle}
-              hotspots={resolvedHotspots}
+              hotspotInputs={hotspotInputs}
               scene={scene}
               autoRotate={autoRotate}
+              interactive={interactive}
               controlsRef={controlsRef}
             />
           </Canvas>

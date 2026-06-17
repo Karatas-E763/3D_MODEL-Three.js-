@@ -24,7 +24,7 @@ export function useQuoteTotals() {
     }, 0);
     const iva = subtotal * IVA_RATE;
     const total = subtotal + iva;
-    return { subtotal, iva, total, itemCount: quoteItems.length };
+    return { subtotal, iva, total, itemCount: quoteItems.reduce((s, i) => s + i.quantity, 0) };
   }, [quoteItems, getProduct]);
 }
 

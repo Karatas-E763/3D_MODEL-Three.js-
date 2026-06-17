@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { FaHome, FaCubes, FaTruck, FaTrailer, FaEnvelope, FaFileAlt } from "react-icons/fa";
 
@@ -18,19 +19,16 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1600px] items-center justify-between px-4 py-3 lg:px-8">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1e88e5]">
-            <span className="text-sm font-black text-white">DT</span>
-          </div>
-          <div className="hidden sm:block">
-            <p className="text-sm font-bold leading-tight text-[#1a3a5c]">
-              DIRECTRACK
-            </p>
-            <p className="text-[10px] leading-tight text-gray-500">
-              CONTROL VEHICULAR Y PERSONAL
-            </p>
-          </div>
+      <div className="mx-auto flex max-w-[1600px] items-center justify-between px-4 py-2.5 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-center">
+          <Image
+            src="/assets/images/directrack-logo.png"
+            alt="DirectTrack — Control Vehicular y Personal"
+            width={200}
+            height={56}
+            className="h-11 w-auto object-contain sm:h-12"
+            priority
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Navegación principal">

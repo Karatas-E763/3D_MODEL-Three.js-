@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import categoriesData from "@/data/categories.json";
 import CategoryCard from "@/components/CategoryCard";
+import Header from "@/components/Sidebar/Header";
 import { preloadGLB } from "@/hooks/useGLBLoader";
 import type { Category } from "@/types";
 
@@ -23,6 +24,7 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#f0f4f8] to-[#e8edf3]">
+      <Header />
       <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
         {/* Header */}
         <motion.div

@@ -8,34 +8,95 @@ export interface HotspotInput {
   relativePosition: [number, number, number];
   productId: string;
   installationNotes: string;
-  /** Screen-pixel offset from dot to label for the flexible leader line */
   labelOffset?: [number, number];
 }
 
-const SURFACE_OFFSET = 0.04;
+const SURFACE_OFFSET = 0.025;
 
-/** Map normalized bbox coords (0–1) to world position on the fitted model surface. */
-export function relativeToWorld(
+function getMeshes(scene: THREE.Object3D): THREE.Mesh[] {
+  const meshes: THREE.Mesh[] = [];
+  scene.traverse((child) => {
+    if ((child as THREE.Mesh).isMesh && (child as THREE.Mesh).geometry) {
+      meshes.push(child as THREE.Mesh);
+    }
+  });
+  return meshes;
+}
+
+/** Bbox point from normalized 0–1 coordinates. */
+function bboxPoint(
+  box: THREE.Box3,
+  relative: [number, number, number]
+): THREE.Vector3 {
+  const size = box.getSize(new THREE.Vector3());
+  return new THREE.Vector3(
+    box.min.x + relative[0] * size.x,
+    box.min.y + relative[1] * size.y,
+    box.min.z + relative[2] * size.z
+  );
+}
+
+/**
+ * Raycast from outside the model inward to snap a hotspot onto the actual mesh surface.
+ * This prevents hotspots from floating in empty bounding-box space.
+ */
+export function snapToMeshSurface(
   scene: THREE.Object3D,
   relative: [number, number, number],
   surfaceOffset = SURFACE_OFFSET
 ): THREE.Vector3 {
+  scene.updateMatrixWorld(true);
+
   const box = new THREE.Box3().setFromObject(scene);
+  const center = box.getCenter(new THREE.Vector3());
   const size = box.getSize(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+  const shell = bboxPoint(box, relative);
 
-  const x = box.min.x + relative[0] * size.x;
-  const y = box.min.y + relative[1] * size.y;
-  const z = box.min.z + relative[2] * size.z;
+  const meshes = getMeshes(scene);
+  if (meshes.length === 0) return shell;
 
-  const pos = new THREE.Vector3(x, y, z);
+  // Direction from model center through the target region
+  const outward = shell.clone().sub(center);
+  if (outward.lengthSq() < 1e-8) outward.set(0, 1, 0);
+  outward.normalize();
 
-  if (surfaceOffset > 0) {
-    const center = box.getCenter(new THREE.Vector3());
-    const outward = pos.clone().sub(center);
-    if (outward.lengthSq() > 0.0001) {
-      outward.normalize().multiplyScalar(surfaceOffset);
-      pos.add(outward);
-    }
+  const raycaster = new THREE.Raycaster();
+  const hits: THREE.Intersection[] = [];
+
+  // Cast from outside along inward direction (primary)
+  const originOutside = center.clone().add(outward.clone().multiplyScalar(maxDim * 1.5));
+  raycaster.set(originOutside, outward.clone().negate());
+  hits.push(...raycaster.intersectObjects(meshes, false));
+
+  // Cast from shell point inward (secondary, for concave regions)
+  const originShell = shell.clone().add(outward.clone().multiplyScalar(maxDim * 0.25));
+  raycaster.set(originShell, outward.clone().negate());
+  hits.push(...raycaster.intersectObjects(meshes, false));
+
+  // Cast from center outward (for interior-relative targets)
+  raycaster.set(center, outward);
+  hits.push(...raycaster.intersectObjects(meshes, false));
+
+  if (hits.length === 0) {
+    return shell;
+  }
+
+  // Prefer the hit closest to the shell reference point
+  hits.sort((a, b) => {
+    const da = a.point.distanceToSquared(shell);
+    const db = b.point.distanceToSquared(shell);
+    return da - db;
+  });
+
+  const hit = hits[0];
+  const pos = hit.point.clone();
+
+  if (hit.face) {
+    const normal = hit.face.normal.clone();
+    const normalMatrix = new THREE.Matrix3().getNormalMatrix(hit.object.matrixWorld);
+    normal.applyMatrix3(normalMatrix).normalize();
+    pos.add(normal.multiplyScalar(surfaceOffset));
   }
 
   return pos;
@@ -43,8 +104,7 @@ export function relativeToWorld(
 
 export function getModelExtent(scene: THREE.Object3D): number {
   const box = new THREE.Box3().setFromObject(scene);
-  const size = box.getSize(new THREE.Vector3());
-  return Math.max(size.x, size.y, size.z);
+  return Math.max(...box.getSize(new THREE.Vector3()).toArray(), 0.001);
 }
 
 export function resolveHotspotPositions(
@@ -52,7 +112,7 @@ export function resolveHotspotPositions(
   hotspots: HotspotInput[]
 ): Hotspot[] {
   return hotspots.map((h) => {
-    const world = relativeToWorld(scene, h.relativePosition);
+    const world = snapToMeshSurface(scene, h.relativePosition);
     return {
       id: h.id,
       label: h.label,

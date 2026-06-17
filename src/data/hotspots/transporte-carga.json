@@ -46,6 +46,15 @@
       "installationNotes": "Instalar en zona de acoplamiento. Alerta inmediata al desenganche."
     },
     {
+      "id": "llantas",
+      "label": "Llantas",
+      "description": "Monitoreo de presión y temperatura de neumáticos para prevención de fallas.",
+      "relativePosition": [0.58, 0.16, 0.52],
+      "labelOffset": [-70, 38],
+      "productId": "gps-pro",
+      "installationNotes": "Sensores TPMS en válvulas. Integración con plataforma de flotas."
+    },
+    {
       "id": "parachoques",
       "label": "Parachoques delantero",
       "description": "Cámara frontal y sensores de proximidad para asistencia al conductor.",

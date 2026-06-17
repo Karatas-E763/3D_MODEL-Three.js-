@@ -15,6 +15,7 @@ export default function QuotePanel({ onRequestQuote }: QuotePanelProps) {
   const selectedProduct = useAppStore((s) => s.selectedProduct);
   const updateQuantity = useAppStore((s) => s.updateQuantity);
   const removeFromQuote = useAppStore((s) => s.removeFromQuote);
+  const setSelectedProduct = useAppStore((s) => s.setSelectedProduct);
   const { getProduct } = useProducts();
   const { subtotal, iva, total, itemCount } = useQuoteTotals();
 
@@ -23,8 +24,12 @@ export default function QuotePanel({ onRequestQuote }: QuotePanelProps) {
     if (!pdfUrl) return;
     const link = document.createElement("a");
     link.href = pdfUrl;
-    link.download = pdfUrl.split("/").pop() ?? "cotizacion.pdf";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.download = pdfUrl.split("/").pop() ?? "manual-equipo.pdf";
+    document.body.appendChild(link);
     link.click();
+    document.body.removeChild(link);
   };
 
   return (
@@ -72,7 +77,20 @@ export default function QuotePanel({ onRequestQuote }: QuotePanelProps) {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, x: 20 }}
-                  className="mb-3 flex gap-3 rounded-xl border border-gray-50 bg-gray-50/50 p-3"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelectedProduct(product)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedProduct(product);
+                    }
+                  }}
+                  className={`mb-3 flex cursor-pointer gap-3 rounded-xl border p-3 transition-colors ${
+                    selectedProduct?.id === product.id
+                      ? "border-[#1e88e5] bg-blue-50/60"
+                      : "border-gray-50 bg-gray-50/50 hover:border-blue-100"
+                  }`}
                 >
                   <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-white">
                     <Image
@@ -90,7 +108,10 @@ export default function QuotePanel({ onRequestQuote }: QuotePanelProps) {
                       </p>
                       <button
                         type="button"
-                        onClick={() => removeFromQuote(item.productId)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          removeFromQuote(item.productId);
+                        }}
                         className="shrink-0 text-gray-400 hover:text-red-500"
                         aria-label={`Eliminar ${product.name}`}
                       >
@@ -107,9 +128,10 @@ export default function QuotePanel({ onRequestQuote }: QuotePanelProps) {
                       <div className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white">
                         <button
                           type="button"
-                          onClick={() =>
-                            updateQuantity(item.productId, item.quantity - 1)
-                          }
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            updateQuantity(item.productId, item.quantity - 1);
+                          }}
                           className="px-2 py-0.5 text-gray-500 hover:text-[#1e88e5]"
                           aria-label="Disminuir cantidad"
                         >
@@ -120,9 +142,10 @@ export default function QuotePanel({ onRequestQuote }: QuotePanelProps) {
                         </span>
                         <button
                           type="button"
-                          onClick={() =>
-                            updateQuantity(item.productId, item.quantity + 1)
-                          }
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            updateQuantity(item.productId, item.quantity + 1);
+                          }}
                           className="px-2 py-0.5 text-gray-500 hover:text-[#1e88e5]"
                           aria-label="Aumentar cantidad"
                         >
@@ -177,11 +200,11 @@ export default function QuotePanel({ onRequestQuote }: QuotePanelProps) {
           whileTap={{ scale: selectedProduct?.pdf ? 0.98 : 1 }}
         >
           <FaDownload />
-          Descargar cotización PDF
+          Descargar manual PDF
         </motion.button>
         {selectedProduct && (
           <p className="text-center text-xs text-gray-400">
-            PDF: {selectedProduct.name}
+            Manual: {selectedProduct.name}
           </p>
         )}
       </div>
